@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Thank You! - DemoShop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-WF4SLPMJ");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WF4SLPMJ"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav>
+      <strong style="color: white; margin-right: 20px">🛒 DemoShop</strong>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+      <div class="card" style="text-align: center; padding: 60px">
+        <div style="font-size: 80px">✅</div>
+        <h1 style="margin: 20px 0">Thank You for Your Purchase!</h1>
+        <p>
+          Your order has been placed. You'll receive a confirmation email
+          shortly.
+        </p>
+        <a href="products.html"
+          ><button class="btn btn-green" style="margin-top: 20px">
+            Continue Shopping
+          </button></a
+        >
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      dataLayer.push({
+        event: "purchase_confirmation_view",
+        page_type: "thank_you",
+      });
+    </script>
+  </body>
+</html>

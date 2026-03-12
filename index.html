@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DemoShop - Home</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-WF4SLPMJ");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WF4SLPMJ"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav>
+      <strong style="color: white; margin-right: 20px">🛒 DemoShop</strong>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h1>Welcome to DemoShop</h1>
+        <p style="margin: 14px 0">
+          Your one-stop demo store for learning Google Tag
+        </p>
+        <button class="btn btn-green" id="hero-cta" data-cta-location="hero">
+          Shop Now
+        </button>
+        <button class="btn btn-blue" id="learn-more-btn">Learn More</button>
+      </div>
+
+      <div class="card" id="promo-banner" data-promo-id="SUMMER2024">
+        <h2>🔥 Summer Sale — 20% Off Everything</h2>
+        <p style="margin: 10px 0">
+          Limited time offer. Use Code <strong>SUMMER20</strong> at checkout.
+        </p>
+        <button class="btn btn-red" id="promo-click-btn">Claim Offer</button>
+        <button class="btn btn-gray" id="dismiss-promo">Dismiss</button>
+      </div>
+
+      <div class="card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item" style="margin: 12px 0">
+          <button class="btn btn-gray" onclick="toggleFaq('faq1')">
+            >▶ What is your return policy?
+          </button>
+          <p id="faq1" style="display: none; margin-top: 10px">
+            We offer 30-day returns on all items in original condition
+          </p>
+        </div>
+        <div class="faq-item" style="margin: 12px 0">
+          <button class="btn btn-gray" onclick="toggleFaq('faq2')">
+            >▶ How long does shipping take?
+          </button>
+          <p id="faq2" style="display: none; margin-top: 10px">
+            Standard shipping takes 3-5 business days.
+          </p>
+        </div>
+        <div class="faq-item" style="margin: 12px 0">
+          <button class="btn btn-gray" onclick="toggleFaq('faq3')">
+            >▶ Do you ship internationally?
+          </button>
+          <p id="faq3" style="display: none; margin-top: 10px">
+            Yes! We ship to 40+ countries worldwide.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById("hero-cta").addEventListener("click", () => {
+        window.location.href = "products.html";
+      });
+
+      document
+        .getElementById("learn-more-btn")
+        .addEventListener("click", () => {
+          showNotification("Scrolling to info section...");
+        });
+
+      document
+        .getElementById("promo-click-btn")
+        .addEventListener("click", () => {
+          showNotification("Promo code SUMMER20 copied!");
+
+          dataLayer.push({
+            event: "promo_click",
+            promo_id: "SUMMER2024",
+            promo_name: "Summer Sale 20%",
+          });
+        });
+
+      document.getElementById("dismiss-promo").addEventListener("click", () => {
+        document.getElementById("promo-banner").style.display = "none";
+        dataLayer.push({
+          event: "promo_dismiss",
+          promo_id: "SUMMER2024",
+        });
+      });
+
+      function toggleFaq(id) {
+        const el = document.getElementById(id);
+        const isOpen = el.style.display === "block";
+        el.style.display = isOpen ? "none" : "block";
+        if (!isOpen) {
+          dataLayer.push({
+            event: "faq_open",
+            faq_id: id,
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

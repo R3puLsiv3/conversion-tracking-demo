@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Checkout - DemoShop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-WF4SLPMJ");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WF4SLPMJ"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav>
+      <strong style="color: white; margin-right: 20px">🛒 DemoShop</strong>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h2>Your Cart</h2>
+        <div id="cart-display" style="margin: 16px 0">
+          <p style="color: #888">
+            No items yet. <a href="products.html">Browse products →</a>
+          </p>
+        </div>
+        <p>
+          <strong>Total: <span id="cart-total">$0.00</span></strong>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Shipping Information</h2>
+        <label>Full Name</label>
+        <input type="text" id="full-name" placeholder="Jane Doe" />
+
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com" />
+
+        <label>Address</label>
+        <input type="text" id="address" placeholder="123 Main St" />
+
+        <label>Country</label>
+        <select id="country">
+          <option value="">-- Select Country --</option>
+          <option value="US">United States</option>
+          <option value="CA">Canada</option>
+          <option value="UK">United Kingdom</option>
+          <option value="DE">Germany</option>
+        </select>
+
+        <label>Payment Method</label>
+        <select id="payment-method">
+          <option value="credit_card">Credit Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="crypto">Crypto</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-blue" id="begin-checkout-btn">
+          Begin Checkout
+        </button>
+        <button class="btn btn-green" id="complete-purchase-btn">
+          Complete Purchase
+        </button>
+        <p class="success-msg" id="purchase-success">
+          ✅ Purchase complete! Redirecting...
+        </p>
+        <p class="error-msg" id="purchase-error">
+          ⚠️ Please fill out all fields.
+        </p>
+      </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+      const cart = JSON.parse(sessionStorage.getItem("cart") || "[]");
+      const cartDisplay = document.getElementById("cart-display");
+      const cartTotal = cart.reduce((sum, item) => sum + item.product_price, 0);
+
+      if (cart.length > 0) {
+        cartDisplay.innerHTML = cart
+          .map(
+            (item) =>
+              `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee;">
+                <span>${item.product_name}</span>
+                <span>$${item.product_price.toFixed(2)}</span>
+             </div>`,
+          )
+          .join("");
+        document.getElementById("cart-total").textContent =
+          `$${cartTotal.toFixed(2)}`;
+      }
+
+      document
+        .getElementById("begin-checkout-btn")
+        .addEventListener("click", () => {
+          dataLayer.push({
+            event: "begin_checkout",
+            cart_value: cartTotal.toFixed(2),
+            cart_item_count: cart.length,
+            payment_method: document.getElementById("payment-method").value,
+          });
+          showNotification("Checkout initiated!");
+        });
+
+      document
+        .getElementById("complete-purchase-btn")
+        .addEventListener("click", () => {
+          const name = document.getElementById("full-name").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const address = document.getElementById("address").value.trim();
+          const country = document.getElementById("country").value;
+
+          if (!name || !email || !address || !country) {
+            document.getElementById("purchase-error").style.display = "block";
+            return;
+          }
+
+          document.getElementById("purchase-error").style.display = "none";
+
+          // Generate a pseudo-random transaction ID
+          const transactionId = "TXN-" + Date.now();
+
+          // This is the GA4 ecommerce 'purchase' event schema
+          dataLayer.push({
+            event: "purchase",
+            transaction_id: transactionId,
+            value: cartTotal,
+            currency: "USD",
+            payment_method: document.getElementById("payment-method").value,
+            country: country,
+            items: cart.map((item) => ({
+              item_id: item.product_id,
+              item_name: item.product_name,
+              item_category: item.product_category,
+              price: item.product_price,
+              quantity: 1,
+            })),
+          });
+
+          document.getElementById("purchase-success").style.display = "block";
+          sessionStorage.removeItem("cart");
+
+          // Redirect to thank-you page after 2 seconds
+          setTimeout(() => (window.location.href = "thank-you.html"), 2000);
+        });
+    </script>
+  </body>
+</html>

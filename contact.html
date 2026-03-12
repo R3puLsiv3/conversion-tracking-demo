@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Contact - DemoShop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-WF4SLPMJ");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WF4SLPMJ"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav>
+      <strong style="color: white; margin-right: 20px">🛒 DemoShop</strong>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h2>Contact Us</h2>
+
+        <label>Name</label>
+        <input type="text" id="contact-name" placeholder="Your Name" />
+
+        <label>Email</label>
+        <input type="email" id="contact-email" placeholder="you@example.com" />
+
+        <label>Subject</label>
+        <select id="contact-subject">
+          <option value="general">General Inquiry</option>
+          <option value="support">Technical Support</option>
+          <option value="returns">Returns & Refunds</option>
+          <option value="billing">Billing Issue</option>
+        </select>
+
+        <label>Message</label>
+        <textarea
+          id="contact-message"
+          rows="5"
+          placeholder="Describe your issue..."
+        ></textarea>
+
+        <button class="btn btn-blue" id="submit-contact-btn">
+          Send Message
+        </button>
+        <button class="btn btn-gray" id="reset-contact-btn">Reset Form</button>
+
+        <p class="success-msg" id="contact-success">
+          ✅ Message sent! We'll be in touch within 24 hours.
+        </p>
+        <p class="error-msg" id="contact-error">
+          ⚠️ Please fill in all fields.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Live Chat Simulation</h2>
+        <p style="margin-bottom: 16px; color: #666">
+          Simulate starting a live chat session:
+        </p>
+        <button class="btn btn-green" id="start-chat-btn">
+          💬 Start Live Chat
+        </button>
+        <p
+          id="chat-status"
+          style="margin-top: 10px; display: none; color: #27ae60"
+        >
+          Connecting you with an agent...
+        </p>
+      </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+      document
+        .getElementById("submit-contact-btn")
+        .addEventListener("click", () => {
+          const name = document.getElementById("contact-name").value.trim();
+          const email = document.getElementById("contact-email").value.trim();
+          const subject = document.getElementById("contact-subject").value;
+          const message = document
+            .getElementById("contact-message")
+            .value.trim();
+
+          if (!name || !email || !message) {
+            document.getElementById("contact-error").style.display = "block";
+            return;
+          }
+
+          document.getElementById("contact-error").style.display = "none";
+          document.getElementById("contact-success").style.display = "block";
+
+          dataLayer.push({
+            event: "form_submit",
+            form_id: "contact_form",
+            form_subject: subject,
+            message_length: message.length,
+          });
+
+          showNotification("Message sent!");
+        });
+
+      document
+        .getElementById("reset-contact-btn")
+        .addEventListener("click", () => {
+          document.getElementById("contact-name").value = "";
+          document.getElementById("contact-email").value = "";
+          document.getElementById("contact-message").value = "";
+          document.getElementById("contact-success").style.display = "none";
+          document.getElementById("contact-error").style.display = "none";
+
+          dataLayer.push({ event: "form_reset", form_id: "contact_form" });
+        });
+
+      document
+        .getElementById("start-chat-btn")
+        .addEventListener("click", () => {
+          document.getElementById("chat-status").style.display = "block";
+          dataLayer.push({ event: "chat_started", page: "contact" });
+          showNotification("Chat session started!");
+        });
+    </script>
+  </body>
+</html>

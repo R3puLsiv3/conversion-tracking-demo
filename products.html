@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Products - DemoShop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-WF4SLPMJ");
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WF4SLPMJ"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav>
+      <strong style="color: white; margin-right: 20px">🛒 DemoShop</strong>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+      <h1 style="margin-bottom: 24px">Our Products</h1>
+
+      <div class="product-grid">
+        <div
+          class="product-card"
+          data-product-id="P001"
+          data-product-name="Wireless Headphones"
+          data-product-price="79.99"
+          data-product-category="Electronics"
+        >
+          <div
+            style="
+              background: #dfe6e9;
+              height: 150px;
+              border-radius: 4px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 40px;
+            "
+          >
+            🎧
+          </div>
+          <h3>Wireless Headphones</h3>
+          <p style="color: #666; font-size: 13px">Electronics</p>
+          <p class="price">$79.99</p>
+          <button class="btn btn-blue view-details-btn">View Details</button>
+          <button class="btn btn-green add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div
+          class="product-card"
+          data-product-id="P002"
+          data-product-name="Running Shoes"
+          data-product-price="49.99"
+          data-product-category="Apparel"
+        >
+          <div
+            style="
+              background: #dfe6e9;
+              height: 150px;
+              border-radius: 4px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 40px;
+            "
+          >
+            👟
+          </div>
+          <h3>Running Shoes</h3>
+          <p style="color: #666; font-size: 13px">Apparel</p>
+          <p class="price">$49.99</p>
+          <button class="btn btn-blue view-details-btn">View Details</button>
+          <button class="btn btn-green add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div
+          class="product-card"
+          data-product-id="P003"
+          data-product-name="Coffee Maker"
+          data-product-price="129.99"
+          data-product-category="Kitchen"
+        >
+          <div
+            style="
+              background: #dfe6e9;
+              height: 150px;
+              border-radius: 4px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 40px;
+            "
+          >
+            ☕
+          </div>
+          <h3>Coffee Maker</h3>
+          <p style="color: #666; font-size: 13px">Kitchen</p>
+          <p class="price">$129.99</p>
+          <button class="btn btn-blue view-details-btn">View Details</button>
+          <button class="btn btn-green add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+      document
+        .querySelector(".product-grid")
+        .addEventListener("click", (event) => {
+          const card = event.target.closest(".product-card");
+          if (!card) return;
+
+          const productData = {
+            product_id: card.dataset.productId,
+            product_name: card.dataset.productName,
+            product_price: parseFloat(card.dataset.productPrice),
+            product_category: card.dataset.productCategory,
+          };
+
+          if (event.target.classList.contains("view-details-btn")) {
+            dataLayer.push({
+              event: "view_item",
+              ...productData,
+            });
+            showNotification(`Viewing: ${productData.product_name}`);
+          }
+
+          if (event.target.classList.contains("add-to-cart-btn")) {
+            let cart = JSON.parse(sessionStorage.getItem("cart") || "[]");
+            cart.push(productData);
+            sessionStorage.setItem("cart", JSON.stringify(cart));
+
+            dataLayer.push({
+              event: "add_to_cart",
+              ...productData,
+              cart_total: cart
+                .reduce((sum, item) => sum + item.product_price, 0)
+                .toFixed(2),
+            });
+
+            showNotification(`Added ${productData.product_name} to cart!`);
+          }
+        });
+    </script>
+  </body>
+</html>

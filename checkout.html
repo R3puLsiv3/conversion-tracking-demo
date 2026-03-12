@@ -73,7 +73,7 @@
         </select>
 
         <label>Payment Method</label>
-        <select id="payment-method">
+        <select id="payment-type">
           <option value="credit_card">Credit Card</option>
           <option value="paypal">PayPal</option>
           <option value="crypto">Crypto</option>
@@ -125,7 +125,7 @@
             event: "begin_checkout",
             cart_value: cartTotal.toFixed(2),
             cart_item_count: cart.length,
-            payment_method: document.getElementById("payment-method").value,
+            payment_method: document.getElementById("payment-type").value,
           });
           showNotification("Checkout initiated!");
         });
@@ -154,7 +154,7 @@
             transaction_id: transactionId,
             value: cartTotal,
             currency: "USD",
-            payment_method: document.getElementById("payment-method").value,
+            payment_type: document.getElementById("payment-type").value,
             country: country,
             items: cart.map((item) => ({
               item_id: item.product_id,
